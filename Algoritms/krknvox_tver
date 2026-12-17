@@ -1,0 +1,23 @@
+# 1 չկրկնվող թվի համա
+def miak_tiv(cank):
+    ardyunq = 0
+    for tiv in cank:
+        ardyunq ^= tiv
+    return ardyunq
+
+
+# 2 չկրկնվող թվերի համար
+def erku_miak_tiv(cank):
+    yndhanur_xor = miak_tiv(cank)
+
+    tarbervox_bit = yndhanur_xor & -yndhanur_xor
+
+    arajin = 0
+    erkrord = 0
+    for tiv in cank:
+        if (tiv & tarbervox_bit) != 0:
+            arajin ^= tiv
+        else:
+            erkrord ^= tiv
+
+    return [arajin, erkrord]
