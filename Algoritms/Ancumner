@@ -1,0 +1,67 @@
+from collections import deque
+
+
+def xorutyamb_ancum(graf, skizb):
+    aycelvac = set()
+    hertakanutyun = []
+    kuytt = [skizb]
+
+    while kuytt:
+        gagat = kuytt.pop()
+        if gagat in aycelvac:
+            continue
+
+        aycelvac.add(gagat)
+        hertakanutyun.append(gagat)
+
+        harevanner = graf.get(gagat, [])
+        for h in reversed(harevanner):
+            if h not in aycelvac:
+                kuytt.append(h)
+
+    return hertakanutyun
+
+
+def laynutyamb_ancum(graf, skizb):
+    aycelvac = {skizb}
+    hertakanutyun = []
+    hert = deque([skizb])
+
+    while hert:
+        gagat = hert.popleft()
+        hertakanutyun.append(gagat)
+
+        for harevan in graf.get(gagat, []):
+            if harevan not in aycelvac:
+                aycelvac.add(harevan)
+                hert.append(harevan)
+
+    return hertakanutyun
+
+
+def karch_chanaparh_canc(canc, skizb, verj):
+    toxer = len(canc)
+    syuner = len(canc[0])
+
+    for t, s in (skizb, verj):
+        if not (0 <= t < toxer and 0 <= s < syuner) or canc[t][s] != 0:
+            return -1
+
+    uxxutyunner = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+    hert = deque([(skizb, 0)])
+    aycelvac = {skizb}
+
+    while hert:
+        (t, s), qayler = hert.popleft()
+        if (t, s) == verj:
+            return qayler
+
+        for dt, ds in uxxutyunner:
+            nor_t, nor_s = t + dt, s + ds
+            if 0 <= nor_t < toxer and 0 <= nor_s < syuner:
+                vandak = (nor_t, nor_s)
+                if canc[nor_t][nor_s] == 0 and vandak not in aycelvac:
+                    aycelvac.add(vandak)
+                    hert.append((vandak, qayler + 1))
+
+    return -1
