@@ -1,0 +1,30 @@
+from heapq import heappop, heappush
+
+
+def amena_karch_uxiner(graf, skizb):
+    heravorutyunner = {gagat: float("inf") for gagat in graf}
+
+    for harevanner in graf.values():
+        for harevan, qash in harevanner:
+            if qash < 0:
+                print("Bacasakan arjeq chi kareli!")
+                return
+            heravorutyunner[harevan] = float("inf")
+
+    heravorutyunner[skizb] = 0
+    kuytt = [(0, 0, skizb)]
+    qayli_hamar = 0
+
+    while kuytt:
+        ntacik_her, _, gagat = heappop(kuytt)
+        if ntacik_her != heravorutyunner[gagat]:
+            continue
+
+        for harevan, qash in graf.get(gagat, []):
+            nor_her = ntacik_her + qash
+            if nor_her < heravorutyunner[harevan]:
+                heravorutyunner[harevan] = nor_her
+                qayli_hamar += 1
+                heappush(kuytt, (nor_her, qayli_hamar, harevan))
+
+    return heravorutyunner
