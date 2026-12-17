@@ -1,0 +1,28 @@
+from collections import deque
+
+
+def kargavorum_gagatneri(graf):
+    mutqeri_qanak = {gagat: 0 for gagat in graf}
+
+    for harevanner in graf.values():
+        for harevan in harevanner:
+            mutqeri_qanak[harevan] = mutqeri_qanak.get(harevan, 0) + 1
+
+    hert = deque(
+        gagat for gagat, qanak in mutqeri_qanak.items() if qanak == 0
+    )
+    hertakanutyun = []
+
+    while hert:
+        ntacik = hert.popleft()
+        hertakanutyun.append(ntacik)
+
+        for harevan in graf.get(ntacik, []):
+            mutqeri_qanak[harevan] -= 1
+            if mutqeri_qanak[harevan] == 0:
+                hert.append(harevan)
+
+    if len(hertakanutyun) != len(mutqeri_qanak):
+        return "Cikl ka"
+
+    return hertakanutyun
